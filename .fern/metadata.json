@@ -1,0 +1,14 @@
+{
+  "cliVersion": "5.229.0",
+  "generatorName": "fernapi/fern-php-sdk",
+  "generatorVersion": "2.31.5",
+  "generatorConfig": {
+    "packageName": "fs-ddiestra/dfs-sdk",
+    "namespace": "DFS",
+    "clientName": "DFSClient"
+  },
+  "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual",
+  "requestedVersion": "1.0.0"
+}

@@ -15,10 +15,7 @@ use DFS\Core\Client\HttpMethod;
 use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 use DFS\Products\Requests\CreateoneormorenewproductsRequest;
-use DFS\Types\CreateProductsResponse;
-use DFS\Types\UpdateProductsResponse;
-use DFS\Core\Json\JsonDecoder;
-use DFS\Core\Types\Union;
+use DFS\Types\CreateOrUpdateProductsResponse;
 use DFS\Types\GetProductsByPth;
 use DFS\Types\DeleteProductSuccessResponse;
 use DFS\Products\Requests\TaxRequest;
@@ -216,14 +213,11 @@ class ProductsClient
      *   queryParameters?: array<string, mixed>,
      *   bodyProperties?: array<string, mixed>,
      * } $options
-     * @return (
-     *    CreateProductsResponse
-     *   |UpdateProductsResponse
-     * )|null
+     * @return ?CreateOrUpdateProductsResponse
      * @throws FastspringException
      * @throws FastspringApiException
      */
-    public function createOrUpdate(CreateoneormorenewproductsRequest $request, ?array $options = null): CreateProductsResponse|UpdateProductsResponse|null
+    public function createOrUpdate(CreateoneormorenewproductsRequest $request, ?array $options = null): ?CreateOrUpdateProductsResponse
     {
         $options = array_merge($this->options, $options ?? []);
         try {
@@ -242,7 +236,7 @@ class ProductsClient
                 if (empty($json)) {
                     return null;
                 }
-                return JsonDecoder::decodeUnion($json, new Union(CreateProductsResponse::class, UpdateProductsResponse::class)); // @phpstan-ignore-line
+                return CreateOrUpdateProductsResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new FastspringException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
@@ -375,8 +369,6 @@ class ProductsClient
      * Send requests as one or more country/currency groups:
      * - U.S. groups: include `zip` at the **group level** to compute sales tax. If omitted, the response may return `taxRate: 0` and `taxPrice: 0`. ZIP is only supported at the group level.
      * - Pricing:
-     *
-     *
      *   - Virtual/non-catalog items: `pricing.price` is required.
      *   - Catalog items: if `pricing.price` (or `price`) is provided, it overrides the catalog price for the preview.
      *

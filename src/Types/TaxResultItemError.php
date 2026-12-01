@@ -6,25 +6,25 @@ use DFS\Core\Json\JsonSerializableType;
 use DFS\Core\Json\JsonProperty;
 
 /**
- * Error result for an item that could not be evaluated.
+ * Error payload when previewing the item failed. Present only on items that could not be evaluated.
  */
 class TaxResultItemError extends JsonSerializableType
 {
     /**
-     * @var ?TaxResultItemErrorError $error Error payload when previewing the item failed.
+     * @var ?string $message Human-readable error message.
      */
-    #[JsonProperty('error')]
-    public ?TaxResultItemErrorError $error;
+    #[JsonProperty('message')]
+    public ?string $message;
 
     /**
      * @param array{
-     *   error?: ?TaxResultItemErrorError,
+     *   message?: ?string,
      * } $values
      */
     public function __construct(
         array $values = [],
     ) {
-        $this->error = $values['error'] ?? null;
+        $this->message = $values['message'] ?? null;
     }
 
     /**

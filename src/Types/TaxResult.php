@@ -5,7 +5,6 @@ namespace DFS\Types;
 use DFS\Core\Json\JsonSerializableType;
 use DFS\Core\Json\JsonProperty;
 use DFS\Core\Types\ArrayType;
-use DFS\Core\Types\Union;
 
 /**
  * Preview output for a single region (country + currency).
@@ -37,12 +36,9 @@ class TaxResult extends JsonSerializableType
     public ?int $totalGroupItems;
 
     /**
-     * @var ?array<(
-     *    TaxResultItemSuccess
-     *   |TaxResultItemError
-     * )> $items One entry per requested item (aligned to the input order within the group).
+     * @var ?array<TaxResultItem> $items One entry per requested item (aligned to the input order within the group).
      */
-    #[JsonProperty('items'), ArrayType([new Union(TaxResultItemSuccess::class, TaxResultItemError::class)])]
+    #[JsonProperty('items'), ArrayType([TaxResultItem::class])]
     public ?array $items;
 
     /**
@@ -51,10 +47,7 @@ class TaxResult extends JsonSerializableType
      *   currency?: ?string,
      *   zip?: ?string,
      *   totalGroupItems?: ?int,
-     *   items?: ?array<(
-     *    TaxResultItemSuccess
-     *   |TaxResultItemError
-     * )>,
+     *   items?: ?array<TaxResultItem>,
      * } $values
      */
     public function __construct(

@@ -8,24 +8,24 @@ use DFS\Core\Json\JsonProperty;
 /**
  * Subscription and product metadata.
  */
-class CancelSurveyRecordedResponseSubscription extends JsonSerializableType
+class CancelSurveyResponseSubscription extends JsonSerializableType
 {
     /**
-     * @var ?string $subscriptionId Unique ID of the subscription.
+     * @var ?string $subscriptionId Unique identifier of the subscription.
      */
     #[JsonProperty('subscriptionId')]
     public ?string $subscriptionId;
 
     /**
-     * @var ?CancelSurveyRecordedResponseSubscriptionProduct $product
+     * @var ?CancelSurveyResponseSubscriptionProduct $product
      */
     #[JsonProperty('product')]
-    public ?CancelSurveyRecordedResponseSubscriptionProduct $product;
+    public ?CancelSurveyResponseSubscriptionProduct $product;
 
     /**
      * @param array{
      *   subscriptionId?: ?string,
-     *   product?: ?CancelSurveyRecordedResponseSubscriptionProduct,
+     *   product?: ?CancelSurveyResponseSubscriptionProduct,
      * } $values
      */
     public function __construct(

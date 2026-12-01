@@ -20,16 +20,26 @@ class DeleteCouponSuccessResponse extends JsonSerializableType
     public ?string $action;
 
     /**
-     * @var ?value-of<DeleteCouponSuccessResponseResult> $result Indicates the operation succeeded.
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     *
+     * @var ?value-of<DeleteCouponSuccessResponseResult> $result
      */
     #[JsonProperty('result')]
     public ?string $result;
+
+    /**
+     * @var ?string $error Why the operation failed. Present only when `result` is `error`.
+     */
+    #[JsonProperty('error')]
+    public ?string $error;
 
     /**
      * @param array{
      *   coupon?: ?string,
      *   action?: ?string,
      *   result?: ?value-of<DeleteCouponSuccessResponseResult>,
+     *   error?: ?string,
      * } $values
      */
     public function __construct(
@@ -38,6 +48,7 @@ class DeleteCouponSuccessResponse extends JsonSerializableType
         $this->coupon = $values['coupon'] ?? null;
         $this->action = $values['action'] ?? null;
         $this->result = $values['result'] ?? null;
+        $this->error = $values['error'] ?? null;
     }
 
     /**

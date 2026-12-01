@@ -27,10 +27,19 @@ class DeleteCodesSuccessResponse extends JsonSerializableType
     public ?string $action;
 
     /**
-     * @var ?value-of<DeleteCodesSuccessResponseResult> $result Indicates the operation succeeded.
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     *
+     * @var ?value-of<DeleteCodesSuccessResponseResult> $result
      */
     #[JsonProperty('result')]
     public ?string $result;
+
+    /**
+     * @var ?string $error Why the operation failed. Present only when `result` is `error`.
+     */
+    #[JsonProperty('error')]
+    public ?string $error;
 
     /**
      * @param array{
@@ -38,6 +47,7 @@ class DeleteCodesSuccessResponse extends JsonSerializableType
      *   codesDeleted?: ?array<string>,
      *   action?: ?string,
      *   result?: ?value-of<DeleteCodesSuccessResponseResult>,
+     *   error?: ?string,
      * } $values
      */
     public function __construct(
@@ -47,6 +57,7 @@ class DeleteCodesSuccessResponse extends JsonSerializableType
         $this->codesDeleted = $values['codesDeleted'] ?? null;
         $this->action = $values['action'] ?? null;
         $this->result = $values['result'] ?? null;
+        $this->error = $values['error'] ?? null;
     }
 
     /**

@@ -111,6 +111,8 @@ class DFSClient
         $defaultHeaders = [
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'DFS',
+            'X-Fern-SDK-Version' => '2.0.0',
+            'User-Agent' => 'fs-ddiestra/dfs-sdk/2.0.0',
         ];
         $defaultHeaders['Authorization'] = "Basic " . base64_encode($username . ":" . $password);
 

@@ -5,7 +5,7 @@ namespace DFS\Types;
 use DFS\Core\Json\JsonSerializableType;
 use DFS\Core\Json\JsonProperty;
 
-class CancelSurveyReasonsResponseSubscriptionProduct extends JsonSerializableType
+class CancelSurveyResponseSubscriptionProduct extends JsonSerializableType
 {
     /**
      * @var ?string $path Unique identifier to reference a specific product, also known as the product path ID.

@@ -35,16 +35,26 @@ class AddCodesSuccessResponse extends JsonSerializableType
     public ?array $codes;
 
     /**
-     * @var ?value-of<AddCodesSuccessResponseResult> $result Indicates the operation succeeded.
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     *
+     * @var ?value-of<AddCodesSuccessResponseResult> $result
      */
     #[JsonProperty('result')]
     public ?string $result;
+
+    /**
+     * @var ?string $error Why the operation failed. Present only when `result` is `error`.
+     */
+    #[JsonProperty('error')]
+    public ?string $error;
 
     /**
      * @param array{
      *   coupon?: ?string,
      *   codes?: ?array<string>,
      *   result?: ?value-of<AddCodesSuccessResponseResult>,
+     *   error?: ?string,
      * } $values
      */
     public function __construct(
@@ -53,6 +63,7 @@ class AddCodesSuccessResponse extends JsonSerializableType
         $this->coupon = $values['coupon'] ?? null;
         $this->codes = $values['codes'] ?? null;
         $this->result = $values['result'] ?? null;
+        $this->error = $values['error'] ?? null;
     }
 
     /**

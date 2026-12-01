@@ -6,9 +6,10 @@ use DFS\Core\Json\JsonSerializableType;
 use DFS\Core\Json\JsonProperty;
 
 /**
- * Successful per-item preview result.
+ * Per-item preview result. An item that was evaluated has `productPath`, the prices and `tax`;
+ * an item that could not be evaluated has only `error`.
  */
-class TaxResultItemSuccess extends JsonSerializableType
+class TaxResultItem extends JsonSerializableType
 {
     /**
      * @var ?string $productPath Product identifier/path provided in the request.
@@ -41,12 +42,19 @@ class TaxResultItemSuccess extends JsonSerializableType
     public ?ProductTotal $productTotal;
 
     /**
+     * @var ?TaxResultItemError $error Error payload when previewing the item failed. Present only on items that could not be evaluated.
+     */
+    #[JsonProperty('error')]
+    public ?TaxResultItemError $error;
+
+    /**
      * @param array{
      *   productPath?: ?string,
      *   listPrice?: ?float,
      *   listPriceDisplay?: ?string,
      *   tax?: ?TaxDetail,
      *   productTotal?: ?ProductTotal,
+     *   error?: ?TaxResultItemError,
      * } $values
      */
     public function __construct(
@@ -57,6 +65,7 @@ class TaxResultItemSuccess extends JsonSerializableType
         $this->listPriceDisplay = $values['listPriceDisplay'] ?? null;
         $this->tax = $values['tax'] ?? null;
         $this->productTotal = $values['productTotal'] ?? null;
+        $this->error = $values['error'] ?? null;
     }
 
     /**

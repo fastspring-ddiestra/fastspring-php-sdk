@@ -6,15 +6,12 @@ use DFS\Subscriptions\CancelSurvey\Response\ResponseClient;
 use Psr\Http\Client\ClientInterface;
 use DFS\Core\Client\RawClient;
 use DFS\Subscriptions\CancelSurvey\Requests\RetrieveCancelSurveyRequest;
-use DFS\Types\CancelSurveyReasonsResponse;
-use DFS\Types\CancelSurveyRecordedResponse;
+use DFS\Types\CancelSurveyResponse;
 use DFS\Exceptions\FastspringException;
 use DFS\Exceptions\FastspringApiException;
 use DFS\Core\Json\JsonApiRequest;
 use DFS\Environments;
 use DFS\Core\Client\HttpMethod;
-use DFS\Core\Json\JsonDecoder;
-use DFS\Core\Types\Union;
 use JsonException;
 use Psr\Http\Client\ClientExceptionInterface;
 
@@ -84,14 +81,11 @@ class CancelSurveyClient
      *   queryParameters?: array<string, mixed>,
      *   bodyProperties?: array<string, mixed>,
      * } $options
-     * @return (
-     *    CancelSurveyReasonsResponse
-     *   |CancelSurveyRecordedResponse
-     * )|null
+     * @return ?CancelSurveyResponse
      * @throws FastspringException
      * @throws FastspringApiException
      */
-    public function retrieve(string $subscriptionId, RetrieveCancelSurveyRequest $request = new RetrieveCancelSurveyRequest(), ?array $options = null): CancelSurveyReasonsResponse|CancelSurveyRecordedResponse|null
+    public function retrieve(string $subscriptionId, RetrieveCancelSurveyRequest $request = new RetrieveCancelSurveyRequest(), ?array $options = null): ?CancelSurveyResponse
     {
         $options = array_merge($this->options, $options ?? []);
         $query = [];
@@ -114,7 +108,7 @@ class CancelSurveyClient
                 if (empty($json)) {
                     return null;
                 }
-                return JsonDecoder::decodeUnion($json, new Union(CancelSurveyReasonsResponse::class, CancelSurveyRecordedResponse::class)); // @phpstan-ignore-line
+                return CancelSurveyResponse::fromJson($json);
             }
         } catch (JsonException $e) {
             throw new FastspringException(message: "Failed to deserialize response: {$e->getMessage()}", previous: $e);
